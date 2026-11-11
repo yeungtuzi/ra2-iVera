@@ -1,0 +1,63 @@
+diff --git a/src/app/input/keyboard.rs b/src/app/input/keyboard.rs
+index 03444be..03e63f9 100644
+--- a/src/app/input/keyboard.rs
++++ b/src/app/input/keyboard.rs
+@@ -2,7 +2,8 @@
+ use crate::app::input::hotkeys::{self, BindingAssignmentError, catalog::registered_commands};
+ #[cfg(any(
+     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown"),
+-    target_os = "android"
++    target_os = "android",
++    target_os = "ios"
+ ))]
+ use crate::app::keyboard_shim::KeyEventExtModifierSupplement;
+ use crate::app::{App, AppState};
+@@ -14,7 +15,8 @@ use winit::event::{ElementState, KeyEvent, MouseButton};
+ use winit::keyboard::{Key, KeyCode, KeyLocation, NamedKey};
+ #[cfg(not(any(
+     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown"),
+-    target_os = "android"
++    target_os = "android",
++    target_os = "ios"
+ )))]
+ use winit::platform::modifier_supplement::KeyEventExtModifierSupplement;
+ 
+diff --git a/src/app/keyboard_shim.rs b/src/app/keyboard_shim.rs
+index 0edacc9..12457b0 100644
+--- a/src/app/keyboard_shim.rs
++++ b/src/app/keyboard_shim.rs
+@@ -1,5 +1,5 @@
+ //! Winit exposes `modifier_supplement` only on its desktop backends, so the
+-//! browser and Android builds use this shim instead. Both supply a logical key
++//! browser, Android and iOS builds use this shim instead. Both supply a logical key
+ //! plus a physical code; lowercase letters and recover the digit shortcuts from
+ //! their physical row even while Shift is held.
+ //! Residual: shifted punctuation on non-US layouts needs platform layout data,
+diff --git a/src/app/mod.rs b/src/app/mod.rs
+index d8100d6..e049853 100644
+--- a/src/app/mod.rs
++++ b/src/app/mod.rs
+@@ -13,17 +13,20 @@ use winit::event_loop::{ActiveEventLoop, ControlFlow};
+ use winit::keyboard::{KeyCode, ModifiersState, PhysicalKey};
+ #[cfg(any(
+     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown"),
+-    target_os = "android"
++    target_os = "android",
++    target_os = "ios"
+ ))]
+ mod keyboard_shim;
+ #[cfg(any(
+     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown"),
+-    target_os = "android"
++    target_os = "android",
++    target_os = "ios"
+ ))]
+ use keyboard_shim::KeyEventExtModifierSupplement;
+ #[cfg(not(any(
+     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown"),
+-    target_os = "android"
++    target_os = "android",
++    target_os = "ios"
+ )))]
+ use winit::platform::modifier_supplement::KeyEventExtModifierSupplement;
+ use winit::window::{Window, WindowAttributes, WindowId};

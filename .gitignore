@@ -1,0 +1,16 @@
+# Local upstream clones (separate repositories)
+vera20k/
+reunion-lite/
+vera20k-ios-probe/
+
+# Build artifacts and logs
+target-ios/
+target/
+build/
+*.log
+*.xcarchive
+*.ipa
+.DS_Store
+
+# Intermediate screenshot crops
+mockups/game-content*.png
